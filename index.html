@@ -162,6 +162,27 @@
       margin-top: 6px; font-size: 0.79rem; color: var(--text-muted); opacity: 0.65;
       direction: ltr; text-align: left; word-break: break-all; user-select: all; line-height: 1.7;
     }
+    .dl-or { margin-top: 18px; font-weight: 700; }
+    .dl-alt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .dl-alt {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px 16px 12px;
+    }
+    .dl-alt-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+    .dl-alt-name { font-weight: 800; font-size: 1.02rem; direction: ltr; }
+    .dl-badge {
+      font-size: 0.74rem; font-weight: 700; color: #aebfff;
+      background: rgba(109,141,255,0.14); border: 1px solid rgba(109,141,255,0.35);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .dl-alt p { font-size: 0.92rem; }
+    .btn-download.btn-alt {
+      background: rgba(109,141,255,0.10); border: 1px solid rgba(109,141,255,0.45) !important;
+      box-shadow: none; width: 100%; justify-content: center;
+      padding: 11px 18px; font-size: 0.93rem; margin: 10px 0 4px;
+    }
+    .btn-download.btn-alt:hover { box-shadow: 0 10px 22px rgba(109,141,255,0.22); }
+    @media (max-width: 640px) { .dl-alt-grid { grid-template-columns: 1fr; } }
     .dl-note {
       display: flex; gap: 13px; align-items: flex-start;
       background: linear-gradient(180deg, rgba(255,176,66,0.10), rgba(255,176,66,0.04));
@@ -269,13 +290,31 @@
     <div class="step">
       <div class="step-header">
         <div class="step-number">⬇</div>
-        <div class="step-title">دانلود PattNG — نسخه‌ی Universal</div>
+        <div class="step-title">دانلود PattNG</div>
       </div>
       <div class="step-content">
-        <p>اول آخرین نسخه‌ی PattNG را نصب کنید تا کانفیگ‌های Aether درست کار کنند. فایل زیر نسخه‌ی <strong>Universal</strong> است و روی همه‌ی گوشی‌ها نصب می‌شود:</p>
+        <p>اول آخرین نسخه‌ی PattNG را نصب کنید تا کانفیگ‌های Aether درست کار کنند. از بین فایل‌های زیر یکی را بگیرید؛ هر سه، یک برنامه‌اند و فقط برای پردازنده‌های متفاوت ساخته شده‌اند:</p>
+        <p><strong>نسخه‌ی Universal</strong> روی همه‌ی گوشی‌ها نصب می‌شود؛ اگر نمی‌دانید گوشی شما کدام است، همین را بگیرید:</p>
         <a class="btn-download" href="https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_universal.apk" target="_blank" rel="noopener">⬇ دانلود PattNG v2.4.4-P78</a>
         <p class="dl-meta">اسم فایل: <span dir="ltr">PattNG_fdroid_2.4.4-P78_universal.apk</span> · حجم: ۱۵۹٫۸ مگابایت</p>
         <p class="dl-url">https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_universal.apk</p>
+        <p class="dl-or">یا نسخه‌ی مخصوص گوشی‌تان را بگیرید تا حجم کمتری دانلود کنید:</p>
+        <div class="dl-alt-grid">
+          <div class="dl-alt">
+            <div class="dl-alt-head"><span class="dl-alt-name" dir="ltr">arm64-v8a</span><span class="dl-badge">بیشتر گوشی‌ها</span></div>
+            <p>برای گوشی‌های ۶۴ بیتی؛ تقریباً همه‌ی گوشی‌های چند سال اخیر از همین نوع‌اند.</p>
+            <a class="btn-download btn-alt" href="https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_arm64-v8a.apk" target="_blank" rel="noopener">⬇ دانلود نسخه‌ی arm64-v8a</a>
+            <p class="dl-meta">اسم فایل: <span dir="ltr">PattNG_fdroid_2.4.4-P78_arm64-v8a.apk</span> · حجم: ۷۷٫۵ مگابایت</p>
+            <p class="dl-url">https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_arm64-v8a.apk</p>
+          </div>
+          <div class="dl-alt">
+            <div class="dl-alt-head"><span class="dl-alt-name" dir="ltr">armeabi-v7a</span><span class="dl-badge">گوشی‌های قدیمی</span></div>
+            <p>برای گوشی‌های قدیمی ۳۲ بیتی؛ اگر نسخه‌ی arm64-v8a روی گوشی شما نصب نشد، این را بگیرید.</p>
+            <a class="btn-download btn-alt" href="https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_armeabi-v7a.apk" target="_blank" rel="noopener">⬇ دانلود نسخه‌ی armeabi-v7a</a>
+            <p class="dl-meta">اسم فایل: <span dir="ltr">PattNG_fdroid_2.4.4-P78_armeabi-v7a.apk</span> · حجم: ۷۸٫۱ مگابایت</p>
+            <p class="dl-url">https://github.com/patterniha/PattNG/releases/download/2.4.4-P78/PattNG_fdroid_2.4.4-P78_armeabi-v7a.apk</p>
+          </div>
+        </div>
         <div class="note warning-note">
           <strong>نکته:</strong> اگر هنگام نصب بسته‌ی APK برنامه با ارور مواجه شدید، برنامه را یک‌بار کاملاً پاک کنید و سپس دوباره روی همان بسته‌ی APK کلیک کنید تا فرایند نصب دوباره انجام شود.
         </div>
@@ -286,7 +325,7 @@
           <h4>قدم ۱: فایل دانلودشده را باز کن</h4>
           <ol>
             <li>صبر کن دانلود کاملاً تمام شود.</li>
-            <li>انگشتت را از بالای صفحه به پایین بکش تا اعلان‌ها باز شود؛ روی اسم فایل <span dir="ltr">PattNG_fdroid_2.4.4-P78_universal.apk</span> بزن.</li>
+            <li>انگشتت را از بالای صفحه به پایین بکش تا اعلان‌ها باز شود؛ روی اسم فایل دانلودشده بزن؛ اسمش با <span dir="ltr">PattNG_fdroid</span> شروع می‌شود.</li>
             <li>اگر اعلان را پیدا نکردی: مرورگرت را باز کن، روی منوی آن (سه نقطه یا سه خط) بزن، گزینه‌ی «دانلودها» (<span dir="ltr">Downloads</span>) را بزن و روی فایل بزن.</li>
             <li>راه دیگر: برنامه‌ی «فایل‌های من» یا «مدیریت فایل» گوشی را باز کن، وارد پوشه‌ی «دانلودها» (<span dir="ltr">Download</span>) شو و روی فایل بزن.</li>
           </ol>
@@ -324,7 +363,7 @@
           <ol>
             <li>اگر نوشت «برنامه نصب نشد»: نسخه‌ی قبلی برنامه را کامل پاک کن (روی آیکون برنامه نگه دار و «حذف نصب» را بزن)، بعد دوباره فایل را باز و نصب کن.</li>
             <li>اگر نوشت فضای کافی نیست: کمی از حافظه‌ی گوشی را خالی کن (حداقل ۵۰۰ مگابایت) و دوباره تلاش کن.</li>
-            <li>اگر دانلود ناقص بود: فایل را پاک کن و از همین صفحه دوباره دانلودش کن. حجم درست فایل ۱۵۹٫۸ مگابایت است.</li>
+            <li>اگر دانلود ناقص بود: فایل را پاک کن و از همین صفحه دوباره دانلودش کن. حجم درست فایل، زیر دکمه‌ی دانلودش در همین صفحه نوشته شده است؛ اگر حجم فایل دانلودشده کمتر از آن بود، یعنی دانلود ناقص بوده است.</li>
           </ol>
 
           <p>✅ نصب که تمام شد، برگرد همین صفحه و مرحله‌ی بعدی، یعنی «وارد کردن کانفیگ‌ها» را انجام بده.</p>
