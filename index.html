@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="aether-build" content="c34ccb466b4f">
+<meta name="aether-build" content="5e2b17af8deb">
 <meta name="description" content="آموزش قدم‌به‌قدم وصل شدن به کانفیگ‌های Aether در PattNG و WhiteAesther">
 <meta name="theme-color" content="#0c0e13">
 <title>آموزش کانفیگ‌های Aether</title>
@@ -53,7 +53,7 @@ function render(name,explicit){
       if(explicit){w.scrollTo(0,0);setTimeout(function(){try{w.scrollTo(0,0);}catch(e){}},60);}
     }catch(e){}
   };
-  if(explicit){try{localStorage.removeItem('aether-ui');}catch(e){}}
+  if(explicit){try{localStorage.setItem('aether-ui',name);}catch(e){}}
 }
 window.addEventListener('message',function(e){
   var frame=document.getElementById('frame');
@@ -61,9 +61,10 @@ window.addEventListener('message',function(e){
   if(e.data&&(e.data.aetherTrack==='wa'||e.data.aetherTrack==='pattng'))currentTrack=e.data.aetherTrack;try{history.replaceState(null,'',currentTrack==='wa'?'#track=wa':'#');}catch(e){}
   if(e.data&&(e.data.aetherUi==='new'||e.data.aetherUi==='old'))render(e.data.aetherUi,true);
 });
-// arblant: default UI = first/original for EVERYONE, even returning visitors.
-try{localStorage.removeItem('aether-ui');}catch(e){}
-render('old',false);
+// arblant: first visit default = first/original UI; user's choice is saved and honored on return.
+var saved='old';
+try{var s=localStorage.getItem('aether-ui'); if(s==='old'||s==='new')saved=s;}catch(e){}
+render(saved,false);
 // cache-bust: if a newer shell exists (ETag/Last-Modified changed), reload once with version query
 try{
   if(location.protocol.indexOf('http')===0&&!sessionStorage.getItem('aether-revalidated')){
